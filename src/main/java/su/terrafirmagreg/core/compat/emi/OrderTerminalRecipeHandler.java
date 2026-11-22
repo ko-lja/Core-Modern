@@ -51,6 +51,9 @@ public class OrderTerminalRecipeHandler implements EmiRecipeHandler<OrderTermina
 
     @Override
     public boolean canCraft(EmiRecipe recipe, EmiCraftContext<OrderTerminalMenu> context) {
+        if (context.getType() == EmiCraftContext.Type.CRAFTABLE) {
+            return false;
+        }
         var menu = context.getScreenHandler();
         return menu.hasSelectedDestination() && !resolve(recipe, menu, 1, Screen.hasControlDown()).isEmpty();
     }
